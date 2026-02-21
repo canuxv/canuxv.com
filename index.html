@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUR BRAND</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 40px 0;
+    font-size: 28px;
+    letter-spacing: 4px;
+}
+
+.product {
+    max-width: 900px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.product h2 {
+    margin-bottom: 20px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.slider {
+    position: relative;
+}
+
+.slider img {
+    width: 100%;
+    display: none;
+}
+
+.slider img.active {
+    display: block;
+}
+
+.buttons {
+    margin-top: 15px;
+}
+
+button {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    padding: 8px 16px;
+    cursor: pointer;
+    margin: 0 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+CANU
+</header>
+
+<div class="product">
+    <h2>ZIP DENIM — 2026</h2>
+
+    <div class="slider" id="slider1">
+        <img src="image1.jpg" class="active">
+        <img src="image2.jpg">
+        <img src="image3.jpg">
+    </div>
+
+    <div class="buttons">
+        <button onclick="prevSlide('slider1')">Prev</button>
+        <button onclick="nextSlide('slider1')">Next</button>
+    </div>
+</div>
+
+<script>
+function nextSlide(id) {
+    const slider = document.getElementById(id);
+    const slides = slider.getElementsByTagName("img");
+    let current = 0;
+    for (let i = 0; i < slides.length; i++) {
+        if (slides[i].classList.contains("active")) {
+            slides[i].classList.remove("active");
+            current = i;
+            break;
+        }
+    }
+    let next = (current + 1) % slides.length;
+    slides[next].classList.add("active");
+}
+
+function prevSlide(id) {
+    const slider = document.getElementById(id);
+    const slides = slider.getElementsByTagName("img");
+    let current = 0;
+    for (let i = 0; i < slides.length; i++) {
+        if (slides[i].classList.contains("active")) {
+            slides[i].classList.remove("active");
+            current = i;
+            break;
+        }
+    }
+    let prev = (current - 1 + slides.length) % slides.length;
+    slides[prev].classList.add("active");
+}
+</script>
+
+</body>
+</html>
